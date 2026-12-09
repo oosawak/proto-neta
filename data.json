@@ -4,10 +4,40 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-05",
-    "count": 64
+    "updated": "2026-12-09",
+    "count": 66
   },
   "posts": [
+    {
+      "id": "proto/dockless",
+      "slug": "dockless",
+      "title": "dockless：Linuxカーネルを起動せず、ホスト側プロセスがカーネルの役目をしてMacでDocker互換コンテナを動かす試作",
+      "date": "2026-12-09",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "macOS（Apple Silicon）で、Docker Engine APIの受け口を持ちながら、Linuxカーネル入りVMを用意しないコンテナ実行環境。コンテナごとにHypervisor.frameworkのVMを1つ割り当てるが中身にカーネルは無く、ゲストのプログラムはそのままネイティブに走り、システムコールはホスト側のdocklessプロセスがLinuxの作法で受けてDarwinの呼び出しに置き換える。公開は2026年12月8日で、まだ早期プロトタイプ。",
+      "source": "https://github.com/tnayuki/dockless",
+      "entry": "チャット",
+      "type": "proto",
+      "markdown": "- 元の情報: 本人がGitHubリポジトリ（tnayuki/dockless）を直接共有。一次情報はREADMEで確認。リポジトリ公開は2026-12-08。実装はSwift。ライセンス表記はREADMEとファイル一覧の範囲では未確認。\n- 仕組み: コンテナ1つにHypervisor.frameworkのVMが1つ。ただしVMの中にLinuxカーネルは入っておらず、ゲストプログラムはEL0でネイティブ実行され、システムコールやページフォルトのたびにVMを抜けて、ホスト側のdocklessプロセスが「カーネルの役目」として処理する。ページテーブルやスレッドのスケジューリングもdockless側が持つ。\n- Docker互換の範囲: docker CLI、docker compose、devcontainers、Testcontainersがそのまま話せる。イメージはOCIレジストリから取得し、レイヤーを展開せずに読みに行く（ファイルのstatや読み取りがネイティブ並みに速い、という実測付き）。バインドマウントはMac側の実ファイルそのものなので、inotifyが効いてホットリロードが動く。サーバーはlaunchdで接続時にだけ起動し、アイドルで消える。postgres／mysql／redis／nginx／node／python／java等、広く使われる24イメージが互換テスト（make compat）を通過。\n- 実測（README、M4・32GB）: 何も動いていない状態からの初回 docker run は0.3〜0.6秒（Docker Desktopは6〜7秒）。アイドル状態のpostgresコンテナのメモリは160MB（同3.5GB）。計算そのものはネイティブ速度。システムコールはVMを抜ける分だけ遅く、statで6.8µs対ネイティブ1.5µs。\n- できないこと（README明記）: 対象はlinux/arm64のみ（amd64不可）。本物のカーネルが要るもの（特権コンテナ、名前空間、cgroups、iptables、FUSE、ptrace、io_uring）は不可。ビルドはクラシックビルダーのみでBuildKitは使えない（buildxがある環境では DOCKER_BUILDKIT=0 が必要）。隔離はVM＋チェック＋Seatbeltの三重だが「カーネルではない」ため、信頼できないイメージは動かすな、と明記されている。\n- 導入: Apple Silicon Mac、macOS 26以降。Homebrewのcaskで入り、docker CLIとcomposeも一緒に入る。\n- 面白いところ: 「VMは使うがカーネルは入れず、ホスト側のプロセスがカーネルになる」という割り切り。本人の hako.linux.mac（Hypervisor.framework＋libkrunで本物のカーネルを走らせる）とは対の設計で、起動の速さとメモリの軽さを取りに行き、引き換えにカーネル機能と隔離の強さを捨てている。箱の設計を考える時の比較軸として、そのまま使える材料。\n- 入口: チャット",
+      "html": "<ul>\n<li><strong>元の情報</strong>: 本人がGitHubリポジトリ（tnayuki/dockless）を直接共有。一次情報はREADMEで確認。リポジトリ公開は2026-12-08。実装はSwift。ライセンス表記はREADMEとファイル一覧の範囲では未確認。</li>\n<li>仕組み: コンテナ1つにHypervisor.frameworkのVMが1つ。ただしVMの中にLinuxカーネルは入っておらず、ゲストプログラムはEL0でネイティブ実行され、システムコールやページフォルトのたびにVMを抜けて、ホスト側のdocklessプロセスが「カーネルの役目」として処理する。ページテーブルやスレッドのスケジューリングもdockless側が持つ。</li>\n<li>Docker互換の範囲: docker CLI、docker compose、devcontainers、Testcontainersがそのまま話せる。イメージはOCIレジストリから取得し、レイヤーを展開せずに読みに行く（ファイルのstatや読み取りがネイティブ並みに速い、という実測付き）。バインドマウントはMac側の実ファイルそのものなので、inotifyが効いてホットリロードが動く。サーバーはlaunchdで接続時にだけ起動し、アイドルで消える。postgres／mysql／redis／nginx／node／python／java等、広く使われる24イメージが互換テスト（make compat）を通過。</li>\n<li>実測（README、M4・32GB）: 何も動いていない状態からの初回 docker run は0.3〜0.6秒（Docker Desktopは6〜7秒）。アイドル状態のpostgresコンテナのメモリは160MB（同3.5GB）。計算そのものはネイティブ速度。システムコールはVMを抜ける分だけ遅く、statで6.8µs対ネイティブ1.5µs。</li>\n<li>できないこと（README明記）: 対象はlinux/arm64のみ（amd64不可）。本物のカーネルが要るもの（特権コンテナ、名前空間、cgroups、iptables、FUSE、ptrace、io_uring）は不可。ビルドはクラシックビルダーのみでBuildKitは使えない（buildxがある環境では DOCKER_BUILDKIT=0 が必要）。隔離はVM＋チェック＋Seatbeltの三重だが「カーネルではない」ため、信頼できないイメージは動かすな、と明記されている。</li>\n<li>導入: Apple Silicon Mac、macOS 26以降。Homebrewのcaskで入り、docker CLIとcomposeも一緒に入る。</li>\n<li><strong>面白いところ</strong>: 「VMは使うがカーネルは入れず、ホスト側のプロセスがカーネルになる」という割り切り。本人の hako.linux.mac（Hypervisor.framework＋libkrunで本物のカーネルを走らせる）とは対の設計で、起動の速さとメモリの軽さを取りに行き、引き換えにカーネル機能と隔離の強さを捨てている。箱の設計を考える時の比較軸として、そのまま使える材料。</li>\n<li><strong>入口</strong>: チャット</li>\n</ul>"
+    },
+    {
+      "id": "proto/godot-w4-console-ports",
+      "slug": "godot-w4-console-ports",
+      "title": "Godotのコンソール移植が無料に：W4 Gamesが移植技術をGodot Foundationへ寄贈（2027年展開）",
+      "date": "2026-12-07",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "W4 Gamesが商用のコンソール移植技術をGodot Foundationへ寄贈。2027年の展開で認可を受けた開発者はPS5／Xbox Series X|Sへの移植ツールを無料で使えるようになる。エクスポートテンプレートのソースはMITで公開予定。",
+      "source": "https://x.com/godotengine/status/2128716484730069149",
+      "entry": "チャット",
+      "type": "proto",
+      "markdown": "- 元の情報: 本人がGodot公式のX投稿（2026-12-04）を共有。X側のアクセス拒否（403）で投稿本文は12月4日・6日・7日の3回とも読めず未読のまま。内容は同日の公式ブログ記事（一次情報）で確認した。投稿の時刻（12月4日14:02 JST）と発表が同日午前に回り始めた流れから、この寄贈の告知と判断している。X投稿本文の直接確認はできていない点を明記する。\n- 要点: W4 Gamesが5年と数百万ドルを投じて作った商用の移植ミドルウェア「W4 Consoles」の所有権を、ソースコード・道具立て・基盤ごとGodot Foundationへ寄贈した。Foundationは2027年の展開で、認可を受けた開発者へ移植ツールを無料で提供する。対象はまずPS5とXbox Series X|Sで、Nintendo Switchにも対応作業中（W4側の案内ではSwitch 2も対象）。エクスポートテンプレートのソースはMITで公開予定だが、移植ミドルウェアの利用自体は各メーカーから認可を受けた開発者に限られる。問い合わせは consoles@godotengine.org。W4 Gamesは今後、Foundationの推奨エンタープライズパートナーとして有償の技術支援を続ける。従来の料金は年800ドルからだった。\n- 面白いところ: 本人のgodot-rustengine（多言語プレイヤー）との接点が直接ある。将来のSwitch向け出力やSteamの出口を考える時に、移植の料金の壁が無くなる話。ただし無料になるのは移植ツールであって、メーカーからの認可自体は別に要る。公開は2027年の展開待ちで、今すぐ手に入るものではない。\n- 作れそうなもの: 現時点では試作の対象ではなく、2027年の展開待ちの参照資料。godot-rustengineの3本をコンソールへ出す段になった時の前提として置く。\n- 入口: チャット",
+      "html": "<ul>\n<li><strong>元の情報</strong>: 本人がGodot公式のX投稿（2026-12-04）を共有。X側のアクセス拒否（403）で投稿本文は12月4日・6日・7日の3回とも読めず未読のまま。内容は同日の公式ブログ記事（一次情報）で確認した。投稿の時刻（12月4日14:02 JST）と発表が同日午前に回り始めた流れから、この寄贈の告知と判断している。X投稿本文の直接確認はできていない点を明記する。</li>\n<li><strong>要点</strong>: W4 Gamesが5年と数百万ドルを投じて作った商用の移植ミドルウェア「W4 Consoles」の所有権を、ソースコード・道具立て・基盤ごとGodot Foundationへ寄贈した。Foundationは2027年の展開で、認可を受けた開発者へ移植ツールを無料で提供する。対象はまずPS5とXbox Series X|Sで、Nintendo Switchにも対応作業中（W4側の案内ではSwitch 2も対象）。エクスポートテンプレートのソースはMITで公開予定だが、移植ミドルウェアの利用自体は各メーカーから認可を受けた開発者に限られる。問い合わせは consoles@godotengine.org。W4 Gamesは今後、Foundationの推奨エンタープライズパートナーとして有償の技術支援を続ける。従来の料金は年800ドルからだった。</li>\n<li><strong>面白いところ</strong>: 本人のgodot-rustengine（多言語プレイヤー）との接点が直接ある。将来のSwitch向け出力やSteamの出口を考える時に、移植の料金の壁が無くなる話。ただし無料になるのは移植ツールであって、メーカーからの認可自体は別に要る。公開は2027年の展開待ちで、今すぐ手に入るものではない。</li>\n<li><strong>作れそうなもの</strong>: 現時点では試作の対象ではなく、2027年の展開待ちの参照資料。godot-rustengineの3本をコンソールへ出す段になった時の前提として置く。</li>\n<li><strong>入口</strong>: チャット</li>\n</ul>"
+    },
     {
       "id": "proto/kortlinje-rp2350",
       "slug": "kortlinje-rp2350",
