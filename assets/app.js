@@ -35,14 +35,27 @@ function renderList() {
     const n = DATA.posts.filter((p) => matches(p, key)).length;
     html += '<button data-filter="' + key + '"' + (filter === key ? ' class="active"' : "") + ">" + label + "（" + n + "）</button>";
   }
-  html += '</div><div class="tiles">';
-  for (const p of posts) {
-    html += '<a class="tile" href="#post/' + esc(p.slug) + '">'
-      + '<span class="meta"><time>' + esc(p.date) + '</time><span class="badge ' + esc(p.status) + '">' + esc(p.status_label) + "</span></span>"
-      + "<h2>" + esc(p.title) + "</h2>"
-      + "<p>" + esc(p.summary) + "</p></a>";
-  }
   html += "</div>";
+  if (filter === "grok") {
+    html += '<div class="rows">';
+    for (const p of posts) {
+      html += '<div class="row"><time>' + esc(p.date) + "</time>"
+        + '<div class="row-main"><a class="row-title" href="#post/' + esc(p.slug) + '">' + esc(p.title) + "</a>"
+        + "<p>" + esc(p.summary) + "</p>"
+        + (p.source ? '<a class="row-source" href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.source) + "</a>" : "")
+        + "</div></div>";
+    }
+    html += "</div>";
+  } else {
+    html += '<div class="tiles">';
+    for (const p of posts) {
+      html += '<a class="tile" href="#post/' + esc(p.slug) + '">'
+        + '<span class="meta"><time>' + esc(p.date) + '</time><span class="badge ' + esc(p.status) + '">' + esc(p.status_label) + "</span></span>"
+        + "<h2>" + esc(p.title) + "</h2>"
+        + "<p>" + esc(p.summary) + "</p></a>";
+    }
+    html += "</div>";
+  }
   if (posts.length === 0) {
     html += '<p class="loading">まだありません。Grokの毎日収集で見つけたものが、ここに入ります。</p>';
   }
