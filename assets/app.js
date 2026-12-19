@@ -7,6 +7,7 @@ let filter = "all";
 
 const FILTERS = [
   ["all", "すべて"],
+  ["grok", "Grok自動収集"],
   ["stock", "ストック"],
   ["doing", "試作中"],
   ["done", "試作済み・見送り"],
@@ -20,12 +21,18 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function matches(p, key) {
+  if (key === "all") return true;
+  if (key === "grok") return String(p.entry || "").includes("Grok");
+  return p.status === key;
+}
+
 function renderList() {
-  const posts = DATA.posts.filter((p) => filter === "all" || p.status === filter);
+  const posts = DATA.posts.filter((p) => matches(p, filter));
   countEl.textContent = "全" + DATA.site.count + "件";
   let html = '<div class="filters">';
   for (const [key, label] of FILTERS) {
-    const n = key === "all" ? DATA.posts.length : DATA.posts.filter((p) => p.status === key).length;
+    const n = DATA.posts.filter((p) => matches(p, key)).length;
     html += '<button data-filter="' + key + '"' + (filter === key ? ' class="active"' : "") + ">" + label + "（" + n + "）</button>";
   }
   html += '</div><div class="tiles">';
@@ -36,6 +43,9 @@ function renderList() {
       + "<p>" + esc(p.summary) + "</p></a>";
   }
   html += "</div>";
+  if (posts.length === 0) {
+    html += '<p class="loading">まだありません。Grokの毎日収集で見つけたものが、ここに入ります。</p>';
+  }
   app.innerHTML = html;
   app.querySelectorAll("[data-filter]").forEach((b) => {
     b.addEventListener("click", () => { filter = b.dataset.filter; renderList(); });
