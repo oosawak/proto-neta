@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-20",
-    "count": 74
+    "updated": "2026-12-21",
+    "count": 77
   },
   "posts": [
+    {
+      "id": "proto/rust-erosion-godot-terrain",
+      "slug": "rust-erosion-godot-terrain",
+      "title": "Rustの侵食で16km地形を作り、Godot 4.8で描く：0.5m解像度・生成約30秒",
+      "date": "2026-12-21",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "0.5m解像度のハイトマップを16kmの視界に載せ、河川・道を先に掘ったあとRustで多段のstream-power侵食、約500万粒の水力ドロップレット、熱侵食、岩壁カットを行う。M2 Proでワールド生成全体が約30秒。崖約1.1万、木約5.8万、プロップ合計10万超をGodot 4.8で描く。リポジトリとライセンスは投稿本文に無い。",
+      "source": "https://x.com/eridots/status/2134743892641890668",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @eridots の2026-12-20のX投稿。Grok経由で取得して確認した。リポジトリとライセンスは本文に無い。\n- 面白いところ: 一部だけ直して全体を約30秒でやり直せる手順が、侵食の段取りと実測数値つきで分かれている。生成側をRust、描画側をGodotに分ける形は、ロジックはRust・描画とホストはGodotという自前のボクセル／地形の進め方とそのまま重なる。\n- 作れそうなもの: ハイトマップと岩マスクだけ出す小さなRustクレートと、それを読むGodot用のインポータ。生成時間と解像度の物差しを先に測る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @eridots の2026-12-20のX投稿。Grok経由で取得して確認した。リポジトリとライセンスは本文に無い。</li>\n<li><strong>面白いところ</strong>: 一部だけ直して全体を約30秒でやり直せる手順が、侵食の段取りと実測数値つきで分かれている。生成側をRust、描画側をGodotに分ける形は、ロジックはRust・描画とホストはGodotという自前のボクセル／地形の進め方とそのまま重なる。</li>\n<li><strong>作れそうなもの</strong>: ハイトマップと岩マスクだけ出す小さなRustクレートと、それを読むGodot用のインポータ。生成時間と解像度の物差しを先に測る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/n4air-rust-airplay",
+      "slug": "n4air-rust-airplay",
+      "title": "n4air：Android TVをMacからApple TVのように見せるRust製AirPlay受信（APK 4MB・RAM約12MB）",
+      "date": "2026-12-21",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "自作のAirPlay受信 n4air。1080p60ミラー、ハードウェアH.264、低遅延の音声。APK 4MB、RAM約12MB。GPL-3.0。リポジトリは https://github.com/afimeth/n4air 。",
+      "source": "https://x.com/anildondurmaci/status/2134759965923357133",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @anildondurmaci の2026-12-20のX投稿。リポジトリ https://github.com/afimeth/n4air 、GPL-3.0。Grok経由で取得して確認した。\n- 面白いところ: 受信側がAPK 4MB・RAM約12MBに収まり、ミラーと音声を分けて実測している。MacとAndroidの間で画面を飛ばす橋を、薄いRust部品で作る参考になる。GPL-3.0なので、コードを取り込むかどうかは分けて考える。\n- 作れそうなもの: 同じ受信側に、画面フレームをコピーしない送信経路を足す小さなRustのミラー送信。まずは遅延とコピー回数の測り方を借りる。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @anildondurmaci の2026-12-20のX投稿。リポジトリ <a href=\"https://github.com/afimeth/n4air\" target=\"_blank\" rel=\"noopener\">https://github.com/afimeth/n4air</a> 、GPL-3.0。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 受信側がAPK 4MB・RAM約12MBに収まり、ミラーと音声を分けて実測している。MacとAndroidの間で画面を飛ばす橋を、薄いRust部品で作る参考になる。GPL-3.0なので、コードを取り込むかどうかは分けて考える。</li>\n<li><strong>作れそうなもの</strong>: 同じ受信側に、画面フレームをコピーしない送信経路を足す小さなRustのミラー送信。まずは遅延とコピー回数の測り方を借りる。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/lodos2-rust-wgpu-engine",
+      "slug": "lodos2-rust-wgpu-engine",
+      "title": "Lodos 2：wgpuとFirefoxのCSSエンジン（Stylo）を載せたRust製ゲームエンジン",
+      "date": "2026-12-21",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "自作エンジン Lodos 2。描画はwgpuと自前フレームグラフ、物理はRapier、UIは自前ウィジェットにTaffy、CSSはFirefoxのStylo、文字はcosmic-text。68クレート、テスト約4900。シミュレーションは決定的な数値でCPUとOSが違っても同じビットになるという。ネットはquinnのQUICとGGRS。リポジトリとライセンスは投稿本文に無い。",
+      "source": "https://x.com/CRTkafa/status/2134447119448912362",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @CRTkafa の2026-12-20のX投稿。普段の制作はGodotで、このエンジンは約1割とも書いている。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: ゲームエンジンの中でCSSレイアウトを使い、決定性（CPUとOSが違っても同じビット）をテスト約4900本と一緒に宣言している。自前エンジンでUIと文字をどう持つかの対照になる。\n- 作れそうなもの: Styloを外し、Taffyとcosmic-textだけをGodotのUIに渡す小さいレイアウト実験。決定性の測り方も合わせて拾う。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @CRTkafa の2026-12-20のX投稿。普段の制作はGodotで、このエンジンは約1割とも書いている。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: ゲームエンジンの中でCSSレイアウトを使い、決定性（CPUとOSが違っても同じビット）をテスト約4900本と一緒に宣言している。自前エンジンでUIと文字をどう持つかの対照になる。</li>\n<li><strong>作れそうなもの</strong>: Styloを外し、Taffyとcosmic-textだけをGodotのUIに渡す小さいレイアウト実験。決定性の測り方も合わせて拾う。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/virland",
       "slug": "virland",
