@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-21",
-    "count": 77
+    "updated": "2026-12-22",
+    "count": 80
   },
   "posts": [
+    {
+      "id": "proto/ratspace-wayland-terminal-desktop",
+      "slug": "ratspace-wayland-terminal-desktop",
+      "title": "Ratspace：Wayland専用、ターミナル起点でGUIアプリもペインとして扱うデスクトップ",
+      "date": "2026-12-22",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "ターミナルを起点にし、グラフィカルアプリもマルチプレクサの一部として扱うWayland専用デスクトップ。「space」モードは終わりのないキャンバス。セッション永続化とリモート接続はこれからで、現在はLinux／Waylandのみ。リポジトリとライセンスは投稿本文に無い。",
+      "source": "https://x.com/orhundev/status/2134987226991800423",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @orhundev の2026-12-21のX投稿。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: ウィンドウマネージャをターミナルのペイン操作と同じ形にしようとしている。tmux中心の作業と、箱の中のWaylandデスクトップをどうつなぐかの対照になる。\n- 作れそうなもの: Wayland上でGUIウィンドウをペインとして並べ替えられる最小のキャンバス。セッション永続化は後回しで、配置の保存だけ先に試す。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @orhundev の2026-12-21のX投稿。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: ウィンドウマネージャをターミナルのペイン操作と同じ形にしようとしている。tmux中心の作業と、箱の中のWaylandデスクトップをどうつなぐかの対照になる。</li>\n<li><strong>作れそうなもの</strong>: Wayland上でGUIウィンドウをペインとして並べ替えられる最小のキャンバス。セッション永続化は後回しで、配置の保存だけ先に試す。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/glimmer-swift-qwen-rtx3090",
+      "slug": "glimmer-swift-qwen-rtx3090",
+      "title": "RTX 3090 24GBでMuse Glimmer 1.5とSwift-Qwen4を比べる実測（投機デコードのn-max調整）",
+      "date": "2026-12-22",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "24 GBのRTX 3090級でSwift-Qwen4-35B-A3B-ATXとMuse Glimmer 1.5 30Bを比較。SwiftはATX／MTPで約230〜256 tok/s。Glimmerは512Kコンテキスト、`--spec-draft-n-max 15` で中央値113.75 tok/s、既定のn-max 3は94.58 tok/sで約20.3%速い一方、ドラフト採用率は63.4%から24.4%に低下。VRAMは23,747／24,576 MB、空き378 MB、カードは250 Wにアンダークロック。リポジトリとライセンスは本文に無い。",
+      "source": "https://x.com/aizvo/status/2135149897514914095",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @aizvo の2026-12-21（UTC）のX投稿。Swiftのコンテキスト上限は導入環境で256K、Glimmerは512K（1M以上も対応）とある。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: tok/sの差だけでなく、投機デコードのn-maxを上げた時の採用率の落ち方と空きVRAMまで並んでいる。自宅のRTX 3090でGlimmerを比べる時に、そのまま測る項目になる。\n- 作れそうなもの: 3090で同じプロンプト長のtok/s・空きVRAM・ドラフト採用率だけを残す、2モデル用の計測メモ。n-maxは3と15の2点で比べる。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @aizvo の2026-12-21（UTC）のX投稿。Swiftのコンテキスト上限は導入環境で256K、Glimmerは512K（1M以上も対応）とある。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: tok/sの差だけでなく、投機デコードのn-maxを上げた時の採用率の落ち方と空きVRAMまで並んでいる。自宅のRTX 3090でGlimmerを比べる時に、そのまま測る項目になる。</li>\n<li><strong>作れそうなもの</strong>: 3090で同じプロンプト長のtok/s・空きVRAM・ドラフト採用率だけを残す、2モデル用の計測メモ。n-maxは3と15の2点で比べる。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/antty-android-debian-terminal",
+      "slug": "antty-android-debian-terminal",
+      "title": "antty：Android上のDebian 13端末（Rust＋GLES 3、prootでRootなし）",
+      "date": "2026-12-22",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Android 10以降・arm64-v8a向け端末。公式Debian 13（trixie）slimを内蔵しprootでRootなしに動かす。GPUエンジンはlibghostty-vt 1.0.2＋Rust＋GLES 3、16 KBページ対応。suやadb install等の高リスク操作は毎回確認する承認ブリッジを持ち、MCPの終了コードは75（承認待ち）・77（拒否または時間切れ）・69（利用不可）・64（使い方）。GPL-3.0-or-later、早期テスト中。",
+      "source": "https://x.com/Uncookedboots/status/2134246113494380850",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @Uncookedboots の2026-12-19のX投稿。Android 16と17で一通り実測し、Shizuku経由のadbも実測済みとある。GitHubは本文中の短縮URLのみで、展開先は本文に無い。Grok経由で取得して確認した。\n- 面白いところ: Androidの箱の中でDebianを動かす形そのものに加え、危険な操作をコマンド文字列のフィルタではなく、Rootの有無と切り離した承認ブリッジで止めている。エージェントに箱を触らせる時の線引きとして対照になる。\n- 作れそうなもの: prootのDebian上でGLES 3のカーソルだけを描く小さい端末ビューと、承認待ち・拒否を終了コードで返す最小の承認ブリッジ。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @Uncookedboots の2026-12-19のX投稿。Android 16と17で一通り実測し、Shizuku経由のadbも実測済みとある。GitHubは本文中の短縮URLのみで、展開先は本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: Androidの箱の中でDebianを動かす形そのものに加え、危険な操作をコマンド文字列のフィルタではなく、Rootの有無と切り離した承認ブリッジで止めている。エージェントに箱を触らせる時の線引きとして対照になる。</li>\n<li><strong>作れそうなもの</strong>: prootのDebian上でGLES 3のカーソルだけを描く小さい端末ビューと、承認待ち・拒否を終了コードで返す最小の承認ブリッジ。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/rust-erosion-godot-terrain",
       "slug": "rust-erosion-godot-terrain",
