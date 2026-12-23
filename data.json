@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-22",
-    "count": 80
+    "updated": "2026-12-23",
+    "count": 83
   },
   "posts": [
+    {
+      "id": "proto/vrooom-rust-cpu-vulkan",
+      "slug": "vrooom-rust-cpu-vulkan",
+      "title": "VROOOM：RustとCraneliftで作るCPU向けVulkan 1.4ドライバ（Mesaとは別物）",
+      "date": "2026-12-23",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Googleが公開したという、CPU上のVulkan 1.4ドライバでRust製。Mesaとは別物で、テストはLavapipeと並べて走らせられる。シェーダとサンプラはCraneliftのJIT。対象はLinux（WaylandとX11）とAndroid 18。KhronosへドライバID登録のPRが出ている一方、適合テストスイートは未通過と投稿にある。リポジトリとライセンスは本文に無い。",
+      "source": "https://x.com/sysxplore/status/2135480521526325464",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @sysxplore の2026-12-22（UTC）のX投稿。VROOOMはVulkan Rust Out-of-Order Machineの略。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: Mesaの外に、RustとCraneliftだけでVulkan 1.4のCPUドライバを置いている。箱の中でGPUが使えない場面の受け皿として、Lavapipeとの対照になる。\n- 作れそうなもの: Craneliftで短いシェーダを1本JITし、CPU上の1ピクセルを塗るだけの実験。適合の話は後回しで、JITの入口だけ先に試す。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @sysxplore の2026-12-22（UTC）のX投稿。VROOOMはVulkan Rust Out-of-Order Machineの略。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: Mesaの外に、RustとCraneliftだけでVulkan 1.4のCPUドライバを置いている。箱の中でGPUが使えない場面の受け皿として、Lavapipeとの対照になる。</li>\n<li><strong>作れそうなもの</strong>: Craneliftで短いシェーダを1本JITし、CPU上の1ピクセルを塗るだけの実験。適合の話は後回しで、JITの入口だけ先に試す。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/linux74-dmabuf-gpu-nvme",
+      "slug": "linux74-dmabuf-gpu-nvme",
+      "title": "Linux 7.4のDMA-BUF：GPUメモリとNVMeをシステムRAMを通さず直結する経路",
+      "date": "2026-12-23",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Linux 7.4が正式版という投稿。GPUメモリとNVMeの間を、システムRAMを通さず io_uring と DMA-BUF で直接移せる。ほかにAMDGPUのHDMI 2.1 FRLがデフォルト有効で4K 120Hz・VRR/FreeSync・ALLM、IOMMU PerfOpt、Zen 6対応の拡張、Google Tensor G5の初期サポートなど。リポジトリとライセンスは本文に無い。",
+      "source": "https://x.com/HandleDeck/status/2135352155686982135",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @HandleDeck の2026-12-22（UTC）のX投稿。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: カーネル本体が、GPUメモリとNVMeのゼロコピー経路を公式機能として持った。箱側でコピーを減らす話の、カーネル側の受け口になる。\n- 作れそうなもの: 7.4上でDMA-BUFを1枚だけ作り、io_uringでNVMeへ書いて戻す時間を測る小さい計測。RAM経由との差だけを残す。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @HandleDeck の2026-12-22（UTC）のX投稿。リポジトリとライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: カーネル本体が、GPUメモリとNVMeのゼロコピー経路を公式機能として持った。箱側でコピーを減らす話の、カーネル側の受け口になる。</li>\n<li><strong>作れそうなもの</strong>: 7.4上でDMA-BUFを1枚だけ作り、io_uringでNVMeへ書いて戻す時間を測る小さい計測。RAM経由との差だけを残す。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/esp32s3-x68k-shooting",
+      "slug": "esp32s3-x68k-shooting",
+      "title": "ESP32-S3上の自作X68000エミュレーターで、新作3Dシューティングがほぼ本来速度",
+      "date": "2026-12-23",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "X68000用3Dシューティング『奥へ、もっと奥へ』をOpus 5.6と作り、ESP32-S3の自作エミュレーター上の自動操縦で録画中もほぼX68000本来の速度。直後の自己リプライに esp32-x68k のリポジトリがある。実機のX68000では未確認で、メモリ待ち時間は未再現のため実機では遅くなるかもしれないと本人が後続で書いている。ライセンスは本文に無い。",
+      "source": "https://x.com/haruka_apps/status/2135295803988295762",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @haruka_apps の2026-12-22（UTC）のX投稿。リポジトリは直後の自己リプライにあり、ライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: 2026年の新作3Dシューティングを、ESP32-S3上の自作X68000エミュレーターで本来速度付近まで回している。エミュレーター群を配らずに持つ側の、測り方の対照になる。\n- 作れそうなもの: 同じエミュレーターにスプライト1枚を動かすだけのディスクを載せて、フレーム時間を出す小さい計測。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @haruka_apps の2026-12-22（UTC）のX投稿。リポジトリは直後の自己リプライにあり、ライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 2026年の新作3Dシューティングを、ESP32-S3上の自作X68000エミュレーターで本来速度付近まで回している。エミュレーター群を配らずに持つ側の、測り方の対照になる。</li>\n<li><strong>作れそうなもの</strong>: 同じエミュレーターにスプライト1枚を動かすだけのディスクを載せて、フレーム時間を出す小さい計測。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/ratspace-wayland-terminal-desktop",
       "slug": "ratspace-wayland-terminal-desktop",
