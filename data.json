@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-23",
-    "count": 83
+    "updated": "2026-12-24",
+    "count": 86
   },
   "posts": [
+    {
+      "id": "proto/sculta-rust-3d-godot",
+      "slug": "sculta-rust-3d-godot",
+      "title": "Sculta：4.7MBの純Rust製3Dエンジンで生成し、Godot用ノードまで分けて出す",
+      "date": "2026-12-24",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Blenderなしで動く4.7MBの純Rust製3DエンジンScultaの実測投稿。鍵穴付き宝箱が74.9ms、星灯ランタンが51msで、水密GLBと4面図を出し、蓋と発光コアはGodot用ノードへ自動分割されるという。偽サイトの明示もある。リポジトリは本文にある。ライセンスは本文に無い。",
+      "source": "https://x.com/bag571ivy3470/status/2135616401595421066",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @bag571ivy3470 の2026-12-23（JST）のX投稿。投稿者は実測側で、リポジトリは https://github.com/wrong-nebula/sculta 。ライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: 生成時間の実測と、Godotにそのまま分けて渡すノード分割が同じ投稿にある。絵を出すだけでなく、開く蓋のような可動部まで分かれている。\n- 作れそうなもの: 宝箱1個だけScultaで出し、蓋ノードをGodotで開閉する最小の確認。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @bag571ivy3470 の2026-12-23（JST）のX投稿。投稿者は実測側で、リポジトリは <a href=\"https://github.com/wrong-nebula/sculta\" target=\"_blank\" rel=\"noopener\">https://github.com/wrong-nebula/sculta</a> 。ライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 生成時間の実測と、Godotにそのまま分けて渡すノード分割が同じ投稿にある。絵を出すだけでなく、開く蓋のような可動部まで分かれている。</li>\n<li><strong>作れそうなもの</strong>: 宝箱1個だけScultaで出し、蓋ノードをGodotで開閉する最小の確認。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/esp32sim-rust-emulator",
+      "slug": "esp32sim-rust-emulator",
+      "title": "esp32sim：基板なしでESP32ファームを起動するRust製エミュレータ",
+      "date": "2026-12-24",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "オープンソースでRust製、MIT。基板不要で、Mask ROMからブートローダ、ESP-IDF、MicroPythonまで起動し、Wi-Fiと周辺機器を模擬するという。ESP32-S3は実チップの約30倍というプロジェクト側の数字が投稿にある。リポジトリは本文にある。",
+      "source": "https://x.com/jevlorde/status/2135744742721745335",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @jevlorde の2026-12-23（JST）のX投稿。リポジトリは https://github.com/mikroverk/esp32sim 。Grok経由で取得して確認した。\n- 面白いところ: 実機に焼く前に、起動経路ごとファームを回す前提で作られている。既存の「ESP32-S3でX68000を動かす」話とは逆向きで、こちらはESP32自体の模擬。\n- 作れそうなもの: LED点滅のESP-IDFバイナリを、実機の前にこのエミュレータだけで起動確認する。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @jevlorde の2026-12-23（JST）のX投稿。リポジトリは <a href=\"https://github.com/mikroverk/esp32sim\" target=\"_blank\" rel=\"noopener\">https://github.com/mikroverk/esp32sim</a> 。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 実機に焼く前に、起動経路ごとファームを回す前提で作られている。既存の「ESP32-S3でX68000を動かす」話とは逆向きで、こちらはESP32自体の模擬。</li>\n<li><strong>作れそうなもの</strong>: LED点滅のESP-IDFバイナリを、実機の前にこのエミュレータだけで起動確認する。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/agx-mesh-thunderbolt-m1-linux",
+      "slug": "agx-mesh-thunderbolt-m1-linux",
+      "title": "agx-mesh：Thunderbolt 4でM1 Mac 2台をLinuxからつなぎ、LLMを約2倍にする",
+      "date": "2026-12-24",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "M1 MacBook Pro 2台でLLMをThunderbolt 4経由で分担する構成。macOS側の機種制限を避けるためLinux用ドライバを自作し、TCPを迂回して遅延を8倍下げ、Vulkanを迂回するGPUバックエンドと改変llama.cppで19.2から39.6 tok/sになったと投稿にある。Linuxを1GB未満まで縮めると各32GB機で約29GB、合計約58.7GBをモデルに使えるという。リポジトリはスレッド内にある。ライセンスは本文に無い。",
+      "source": "https://x.com/ZachColem/status/2135499724849594447",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @ZachColem の2026-12-23（JST）のX投稿。リポジトリはスレッド内の https://github.com/zachcolem/agx-mesh 。ライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: 機種のRDMA制限を、OSをLinuxに変えてドライバ側で避けている。MacでLinuxを動かすことが、GPUとメモリの橋そのものになっている。\n- 作れそうなもの: 手持ちのThunderbolt機器2台で、TCPと自前リンクの往復遅延だけを先に測る小さいベンチ。LLMの分担はその後。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @ZachColem の2026-12-23（JST）のX投稿。リポジトリはスレッド内の <a href=\"https://github.com/zachcolem/agx-mesh\" target=\"_blank\" rel=\"noopener\">https://github.com/zachcolem/agx-mesh</a> 。ライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 機種のRDMA制限を、OSをLinuxに変えてドライバ側で避けている。MacでLinuxを動かすことが、GPUとメモリの橋そのものになっている。</li>\n<li><strong>作れそうなもの</strong>: 手持ちのThunderbolt機器2台で、TCPと自前リンクの往復遅延だけを先に測る小さいベンチ。LLMの分担はその後。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/vrooom-rust-cpu-vulkan",
       "slug": "vrooom-rust-cpu-vulkan",
