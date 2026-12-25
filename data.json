@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-24",
-    "count": 86
+    "updated": "2026-12-25",
+    "count": 89
   },
   "posts": [
+    {
+      "id": "proto/taper-rust-solid-cad",
+      "slug": "taper-rust-solid-cad",
+      "title": "taper：エージェント向けのRust製パラメトリック固体CAD（STEP／GLB／STL出力）",
+      "date": "2026-12-25",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Rustのパラメトリック固体モデラー taper v0.7.0（GPL-3.0）の投稿。寸法関係をスクリプトで書き、STEP／GLB／STL／OBJを出す。エージェント用スキル、WebAssembly、npm CLI付きで、リポジトリは https://github.com/kaitoi-labs/taper 。",
+      "source": "https://x.com/hsianghui/status/2136227767238996336",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @hsianghui の2026-12-24のX投稿。リポジトリは https://github.com/kaitoi-labs/taper 、ライセンスはGPL-3.0と投稿にある。Grok経由で取得して確認した。\n- 面白いところ: 3Dプリントや機構部品を、対話エージェントから寸法拘束つきで出す土台になる。生成メッシュではなく寸法関係が正本なのが、部品作りでは効く。\n- 作れそうなもの: 既存の治具やケース1個をtaperのスクリプトで書き直し、STLを出して寸法変更が効くか確かめる最小の確認。GPL-3.0なので取り込み方は別プロセス前提で見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @hsianghui の2026-12-24のX投稿。リポジトリは <a href=\"https://github.com/kaitoi-labs/taper\" target=\"_blank\" rel=\"noopener\">https://github.com/kaitoi-labs/taper</a> 、ライセンスはGPL-3.0と投稿にある。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 3Dプリントや機構部品を、対話エージェントから寸法拘束つきで出す土台になる。生成メッシュではなく寸法関係が正本なのが、部品作りでは効く。</li>\n<li><strong>作れそうなもの</strong>: 既存の治具やケース1個をtaperのスクリプトで書き直し、STLを出して寸法変更が効くか確かめる最小の確認。GPL-3.0なので取り込み方は別プロセス前提で見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/google-glass-wayland-linux-hud",
+      "slug": "google-glass-wayland-linux-hud",
+      "title": "Google GlassをベアメタルLinuxのWayland HUDに：RAM 2.7GBでオフライン多モーダル",
+      "date": "2026-12-25",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Glass Enterprise Edition 2（Snapdragon XR1、RAM 2.7GB）からAndroidを外し、Linux 7.3＋Arch Linux ARMで640×360のWaylandプリズムHUDにした投稿。LFM2-VL-450M（Q8）、LFM2.5-1.2B（Q4）、sherpa-onnx、Piperを同居させ、空きRAM約870MB、起動約4.5秒という実測がある。リポジトリURLはスレッド内に無い。",
+      "source": "https://x.com/ArmanSo/status/2136218978435350881",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @ArmanSo の2026-12-24のX投稿。Glass Enterprise Edition 2でAndroidを外してLinux 7.3＋Arch Linux ARMを動かした実測で、リポジトリURLはスレッド内に無い。Grok経由で取得して確認した。\n- 面白いところ: 小さいRAMにWaylandと複数のエッジモデルを同居させる配分がそのまま試作の仕様になる。展開から起動約4.5秒、常時待機約5時間、820mAhでオフライン視覚クエリ700回以上という数字もある。\n- 作れそうなもの: 手持ちの小さいARM機で、Wayland表示＋小さい視覚モデル＋文字起こしの3点をRAM配分表つきで同居させる最小構成。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @ArmanSo の2026-12-24のX投稿。Glass Enterprise Edition 2でAndroidを外してLinux 7.3＋Arch Linux ARMを動かした実測で、リポジトリURLはスレッド内に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 小さいRAMにWaylandと複数のエッジモデルを同居させる配分がそのまま試作の仕様になる。展開から起動約4.5秒、常時待機約5時間、820mAhでオフライン視覚クエリ700回以上という数字もある。</li>\n<li><strong>作れそうなもの</strong>: 手持ちの小さいARM機で、Wayland表示＋小さい視覚モデル＋文字起こしの3点をRAM配分表つきで同居させる最小構成。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/gameasset-tex-4b",
+      "slug": "gameasset-tex-4b",
+      "title": "GameAsset-Tex-4B：既存メッシュへ2Kテクスチャを塗る4Bモデル（Apache-2.0）",
+      "date": "2026-12-25",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "手元のメッシュに2Kテクスチャを塗る4Bモデルの投稿。Apache-2.0、ComfyUIとブラウザデモがあり、リポジトリは https://github.com/studie-tech/GameAsset-Tex-4B 。形は別ツールで作り、質感だけをRTX 3090に載るサイズのモデルに任せられる。",
+      "source": "https://x.com/AIVideoGaming/status/2136239246243512556",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @AIVideoGaming の2026-12-24のX投稿。リポジトリは https://github.com/studie-tech/GameAsset-Tex-4B 、ライセンスはApache-2.0と投稿にある。Grok経由で取得して確認した。\n- 面白いところ: 形の生成と質感付けが分かれているので、Scultaやtrellis.cppで出したメッシュの後段にそのまま刺さる。4BならRTX 3090 24GBに載る側の大きさ。\n- 作れそうなもの: 手元のGLB1個に2Kテクスチャを塗り、Godotで見た目とVRAM・時間を測る最小の確認。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @AIVideoGaming の2026-12-24のX投稿。リポジトリは <a href=\"https://github.com/studie-tech/GameAsset-Tex-4B\" target=\"_blank\" rel=\"noopener\">https://github.com/studie-tech/GameAsset-Tex-4B</a> 、ライセンスはApache-2.0と投稿にある。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 形の生成と質感付けが分かれているので、Scultaやtrellis.cppで出したメッシュの後段にそのまま刺さる。4BならRTX 3090 24GBに載る側の大きさ。</li>\n<li><strong>作れそうなもの</strong>: 手元のGLB1個に2Kテクスチャを塗り、Godotで見た目とVRAM・時間を測る最小の確認。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/sculta-rust-3d-godot",
       "slug": "sculta-rust-3d-godot",
