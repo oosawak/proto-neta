@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-25",
-    "count": 89
+    "updated": "2026-12-26",
+    "count": 92
   },
   "posts": [
+    {
+      "id": "proto/matsynth-rust-procedural-pbr",
+      "slug": "matsynth-rust-procedural-pbr",
+      "title": "Matsynth：手続き生成でどこまでも拡大できるPBR材質を出すRustライブラリ（92プリセット）",
+      "date": "2026-12-26",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "写真テクスチャは拡大するとぼけるのに対し、手続き生成でUV上のPBRも生成され、どこまでも拡大できるという投稿。リポジトリは https://github.com/xirtus/Matsynth で、MPL-2.0、樹皮・岩・地面など92プリセット、CPU生成、RustライブラリとUV不要のWGSLとある。Comfy Tatamiの学習データ名MatSynthとは別物。",
+      "source": "https://x.com/andreasxirtus/status/2136524711190282720",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @andreasxirtus の2026-12-25のX投稿。リポジトリは https://github.com/xirtus/Matsynth 、ライセンスはMPL-2.0と投稿にある。Grok経由で取得して確認した。\n- 面白いところ: 画像生成で材質を作るのではなく、手続き生成で寄ってもぼけないPBRを出す側。CPU生成のRustライブラリとWGSLの両方があるので、ビルド時に焼く形とシェーダで出す形を比べられる。\n- 作れそうなもの: Godotの地面にシードを変えた岩と樹皮を1枚ずつ貼り、カメラを寄せて写真テクスチャと見比べるシーン。ボクセルや城の地面・壁の素材作りの部品になるかを見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @andreasxirtus の2026-12-25のX投稿。リポジトリは <a href=\"https://github.com/xirtus/Matsynth\" target=\"_blank\" rel=\"noopener\">https://github.com/xirtus/Matsynth</a> 、ライセンスはMPL-2.0と投稿にある。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 画像生成で材質を作るのではなく、手続き生成で寄ってもぼけないPBRを出す側。CPU生成のRustライブラリとWGSLの両方があるので、ビルド時に焼く形とシェーダで出す形を比べられる。</li>\n<li><strong>作れそうなもの</strong>: Godotの地面にシードを変えた岩と樹皮を1枚ずつ貼り、カメラを寄せて写真テクスチャと見比べるシーン。ボクセルや城の地面・壁の素材作りの部品になるかを見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/hako-android-rust-inference",
+      "slug": "hako-android-rust-inference",
+      "title": "Hako（@varien）：Android向け純Rust推論、APK 3.17MBでllama.cpp不使用・完全オフライン",
+      "date": "2026-12-26",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "スマホ向けの純Rust推論エンジン兼Androidアプリ Hako（MIT、完全オフライン、llama.cpp不使用、APK 3.17MB）の投稿。Pixel 10 Pro XLとQwen3-4B-Q4_K_Mで、ロード428ms、プライベートdirty RAM 174MB、デコード8.9 tok/sと著者が比較している。読み取り専用のゼロコピーmmap、Q8_0 KV、デスクトップTUIもあるという。うちのhako@linuxとは無関係の同名。",
+      "source": "https://x.com/varien/status/2136540666251321786",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @varien の2026-12-25のX投稿。ライセンスはMITと投稿にあるが、このスレッドにリポジトリURLは無い。Grok経由で取得して確認した。\n- 面白いところ: llama.cppを載せず純Rustで、読み取り専用mmapのゼロコピー読み込みによりdirty RAM 174MBに収めている点。Androidの箱の中でローカルモデルを動かす時の、メモリの持ち方の実例になる。同名のHakoであることも含めて目に留まる。\n- 作れそうなもの: 同じGGUFをmmapした場合とヒープにコピーした場合で、起動時間とdirty RAMだけを測る小さなベンチ。まずリポジトリの所在を投稿の続きで確かめる。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @varien の2026-12-25のX投稿。ライセンスはMITと投稿にあるが、このスレッドにリポジトリURLは無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: llama.cppを載せず純Rustで、読み取り専用mmapのゼロコピー読み込みによりdirty RAM 174MBに収めている点。Androidの箱の中でローカルモデルを動かす時の、メモリの持ち方の実例になる。同名のHakoであることも含めて目に留まる。</li>\n<li><strong>作れそうなもの</strong>: 同じGGUFをmmapした場合とヒープにコピーした場合で、起動時間とdirty RAMだけを測る小さなベンチ。まずリポジトリの所在を投稿の続きで確かめる。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/esp32-space-observatory-sdr",
+      "slug": "esp32-space-observatory-sdr",
+      "title": "ESP32 Space Observatory：受信専用SDRでStarlinkや5Gの信号を空の3D表示にする",
+      "date": "2026-12-26",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "受信専用のESP32観測スタック（GPL-3.0）の投稿。ESPARGOS/esp-sdrの生I/Qを土台に、Starlink Direct to Cell（SIB1）、5G NR、LTE、SiriusXMのCデコーダ、ブラインドドップラー測位、3Dの空ダッシュボード、任意の複数局コレクタがある。ハードウェアなしのデモモードがあり、リポジトリは https://github.com/Keven-Crick/esp32-space-observatory 。",
+      "source": "https://x.com/keven_ink/status/2136602086695452794",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @keven_ink の2026-12-25のX投稿。リポジトリは https://github.com/Keven-Crick/esp32-space-observatory 、解説は https://kevencrick.com/p/esp32-space-observatory/ 、ライセンスはGPL-3.0と投稿にある。Grok経由で取得して確認した。\n- 面白いところ: 送信せず受信と可視化だけで、衛星や基地局の信号から空の様子を描く変な工作。ハードウェアなしのデモモードがあるので、機材を揃える前に中身を確かめられる。GPL-3.0なので取り込み方は別プロセス前提で見る。\n- 作れそうなもの: デモモードの空UIを起動し、録音済みI/Qを1種類だけ通して点を1つ描く最小の確認。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @keven_ink の2026-12-25のX投稿。リポジトリは <a href=\"https://github.com/Keven-Crick/esp32-space-observatory\" target=\"_blank\" rel=\"noopener\">https://github.com/Keven-Crick/esp32-space-observatory</a> 、解説は <a href=\"https://kevencrick.com/p/esp32-space-observatory/\" target=\"_blank\" rel=\"noopener\">https://kevencrick.com/p/esp32-space-observatory/</a> 、ライセンスはGPL-3.0と投稿にある。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 送信せず受信と可視化だけで、衛星や基地局の信号から空の様子を描く変な工作。ハードウェアなしのデモモードがあるので、機材を揃える前に中身を確かめられる。GPL-3.0なので取り込み方は別プロセス前提で見る。</li>\n<li><strong>作れそうなもの</strong>: デモモードの空UIを起動し、録音済みI/Qを1種類だけ通して点を1つ描く最小の確認。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/taper-rust-solid-cad",
       "slug": "taper-rust-solid-cad",
