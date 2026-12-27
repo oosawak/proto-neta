@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-26",
-    "count": 92
+    "updated": "2026-12-27",
+    "count": 95
   },
   "posts": [
+    {
+      "id": "proto/escher-rust-wgpu-ui",
+      "slug": "escher-rust-wgpu-ui",
+      "title": "Escher：JS／WebViewなしでHTML/CSSをWGPU描画するRust製UI（Blitzフォーク）",
+      "date": "2026-12-27",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "本人のRust製ソフトで使っているUIフレームワークで、Blitzを足し算したフォーク。JSとWebViewを使わずHTML/CSSをWGPUで描き、ヘッドレスの検証ハーネスを本体に持っているという。リポジトリは https://github.com/Turbolet85/escher 。",
+      "source": "https://x.com/Turbolet/status/2136899336105836872",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @Turbolet の2026-12-27のX投稿。リポジトリは https://github.com/Turbolet85/escher 。Grok経由で取得して確認した。\n- 面白いところ: Webの書き方（HTML/CSS）は借りつつ、JSもWebViewも載せずRustとWGPUで描く側。ヘッドレスの検証ハーネスが本体にあるので、画面なしでUIを確かめる回し方が最初から入っている。\n- 作れそうなもの: 箱のランチャー画面をHTML/CSSで書き、Escherで描いて起動時間とメモリを測る小さな試作。Rust製で揃えたいデスクトップ部品の候補になるかを見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @Turbolet の2026-12-27のX投稿。リポジトリは <a href=\"https://github.com/Turbolet85/escher\" target=\"_blank\" rel=\"noopener\">https://github.com/Turbolet85/escher</a> 。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: Webの書き方（HTML/CSS）は借りつつ、JSもWebViewも載せずRustとWGPUで描く側。ヘッドレスの検証ハーネスが本体にあるので、画面なしでUIを確かめる回し方が最初から入っている。</li>\n<li><strong>作れそうなもの</strong>: 箱のランチャー画面をHTML/CSSで書き、Escherで描いて起動時間とメモリを測る小さな試作。Rust製で揃えたいデスクトップ部品の候補になるかを見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/derpecosystem-agent-seat-wayland",
+      "slug": "derpecosystem-agent-seat-wayland",
+      "title": "DerpEcosystem：エージェントごとに仮想ディスプレイと席（wl_seat）を分けるWaylandコンポジタ",
+      "date": "2026-12-27",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "日常使いのWaylandコンポジタに、エージェント専用の仮想ディスプレイを足した試作。derpctl agent create で名前付きディスプレイを作り、wl_seat・カーソル・キーボード・フォーカス・クリップボードを分離し、上部バーから各画面を覗けるという。投稿内にリポジトリURLは無い。",
+      "source": "https://x.com/derpycrabs/status/2136844226511962327",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @derpycrabs の2026-12-27のX投稿。投稿内にリポジトリURLは無い。Grok経由で取得して確認した。\n- 面白いところ: エージェントに画面を1枚渡すのではなく、入力の席（wl_seat）ごと分けて、本人の操作と混ざらない形にしている点。覗く場所が上部バーにあるので、任せた画面を見張る導線まで含めて1つのデスクトップになっている。\n- 作れそうなもの: 箱の中でエージェント用の仮想出力と席を分ける設計メモ。まず投稿の続きでリポジトリの所在を確かめ、席の分離をどこでやっているかを読む。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @derpycrabs の2026-12-27のX投稿。投稿内にリポジトリURLは無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: エージェントに画面を1枚渡すのではなく、入力の席（wl_seat）ごと分けて、本人の操作と混ざらない形にしている点。覗く場所が上部バーにあるので、任せた画面を見張る導線まで含めて1つのデスクトップになっている。</li>\n<li><strong>作れそうなもの</strong>: 箱の中でエージェント用の仮想出力と席を分ける設計メモ。まず投稿の続きでリポジトリの所在を確かめ、席の分離をどこでやっているかを読む。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/bloodcast-wayland-iphone-zerocopy",
+      "slug": "bloodcast-wayland-iphone-zerocopy",
+      "title": "BloodCast：Hyprlandの第2ディスプレイをWebRTCでiPhoneへゼロコピー転送（120HzでCPU 1コア約6%・MIT）",
+      "date": "2026-12-27",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "Hyprlandが作った第2ディスプレイをWebRTCでSafariへ送り、ケーブルもiPhoneアプリも無しにLinuxの窓を指でスクロールする試作。MITでリポジトリは https://github.com/xFurti/blood-cast 。120Hzの測定ではCPU 1コアの約6%、ピーク103MiB、Intelハードウェアエンコードとゼロコピーを使ったと本人が書いている。",
+      "source": "https://x.com/bassa_dev/status/2136954163582116006",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @bassa_dev の2026-12-27のX投稿。直後の投稿でMIT、リポジトリ https://github.com/xFurti/blood-cast と公開されている。Grok経由で取得して確認した。\n- 面白いところ: 仮想出力を作る側（Hyprland）と、受け取る側をブラウザに寄せて、専用アプリなしで第2画面にしている点。120HzでCPU 1コア約6%・ピーク103MiBという実測があり、表示コピーを減らす部品として数字で比べられる。\n- 作れそうなもの: 箱の中のWayland画面を、スマホのブラウザへ仮想出力として出す最小構成。まず仮想出力の作り方と、エンコード経路でコピーが何回残るかを読むところから。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @bassa_dev の2026-12-27のX投稿。直後の投稿でMIT、リポジトリ <a href=\"https://github.com/xFurti/blood-cast\" target=\"_blank\" rel=\"noopener\">https://github.com/xFurti/blood-cast</a> と公開されている。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 仮想出力を作る側（Hyprland）と、受け取る側をブラウザに寄せて、専用アプリなしで第2画面にしている点。120HzでCPU 1コア約6%・ピーク103MiBという実測があり、表示コピーを減らす部品として数字で比べられる。</li>\n<li><strong>作れそうなもの</strong>: 箱の中のWayland画面を、スマホのブラウザへ仮想出力として出す最小構成。まず仮想出力の作り方と、エンコード経路でコピーが何回残るかを読むところから。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/matsynth-rust-procedural-pbr",
       "slug": "matsynth-rust-procedural-pbr",
