@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-27",
-    "count": 95
+    "updated": "2026-12-29",
+    "count": 98
   },
   "posts": [
+    {
+      "id": "proto/pixforge-rust-headless-level",
+      "slug": "pixforge-rust-headless-level",
+      "title": "pixforge：Rustバイナリ1.5MBでピクセルアート／レベルをヘッドレス検査し、Godotへ書き出す",
+      "date": "2026-12-29",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "ヘッドレスなピクセルアート／レベルエンジンpixforgeの投稿。Rustバイナリ1.5MB、WASM 0.9MB、レベル検査は16ms、メモリ5MB。AsepriteもGPUも使わず、Aseprite／Tiled／LDtk／Godotへ書き出し、CLIとMCPがある。MITで、リポジトリは https://github.com/GamerDubz/pixforge 。投稿者名とリポジトリ所有者名は一致しない。",
+      "source": "https://x.com/tokiyis/status/2137699922929406259",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @tokiyis の2026-12-29のX投稿。リポジトリは https://github.com/GamerDubz/pixforge 、ライセンスはMITと投稿にある。投稿者名とリポジトリ所有者名は一致しない。Grok経由で取得して確認した。\n- 面白いところ: エディタを起動せず、レベルが正しいかを16msで見る切り口。CLIとMCPがあるので、人が画面で直す道具ではなく、AIが読み書きして検査する道具として置かれている。Godotへの書き出しまで同じ道具に入っている。\n- 作れそうなもの: 16×16の1画面を読み、はみ出しとタイルIDだけを検査してGodotのタイルマップ1枚を書き出す最小の確認。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @tokiyis の2026-12-29のX投稿。リポジトリは <a href=\"https://github.com/GamerDubz/pixforge\" target=\"_blank\" rel=\"noopener\">https://github.com/GamerDubz/pixforge</a> 、ライセンスはMITと投稿にある。投稿者名とリポジトリ所有者名は一致しない。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: エディタを起動せず、レベルが正しいかを16msで見る切り口。CLIとMCPがあるので、人が画面で直す道具ではなく、AIが読み書きして検査する道具として置かれている。Godotへの書き出しまで同じ道具に入っている。</li>\n<li><strong>作れそうなもの</strong>: 16×16の1画面を読み、はみ出しとタイルIDだけを検査してGodotのタイルマップ1枚を書き出す最小の確認。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/moonphaser-soc-fpga-wayland",
+      "slug": "moonphaser-soc-fpga-wayland",
+      "title": "Moonphaser SoC：FPGA上の自作RISC-V＋GPU（Vulkan 1.3）でWaylandデスクトップが起動",
+      "date": "2026-12-29",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "FPGA上でMoonphaser SoCが動き、zedBSDのWaylandデスクトップが起動したという投稿。CPUはSukuna RISC（RISC-V 64、RG64G、2コア）、GPUはLumiere（Vulkan 1.3／OpenCL 3.0）。リポジトリは https://github.com/awemorris/moonphaser-soc 。クロック、FPGA型番、ライセンスは本文に無い。",
+      "source": "https://x.com/awe_morris/status/2137384757969535100",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @awe_morris の2026-12-28のX投稿。リポジトリは https://github.com/awemorris/moonphaser-soc 。クロック、FPGA型番、ライセンスは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: 自作SoCの上で、コンポジタまで含めたWaylandデスクトップが点いている点。CPUだけでなくVulkan 1.3／OpenCL 3.0のGPUまで自作側にあり、土台を下から作る話の対照になる。\n- 作れそうなもの: 公開リポジトリのブロック図を読み、フレームバッファに単色を出すところまでをシミュレータで再現する最小の確認。まず対象FPGAとライセンスをリポジトリ側で確かめる。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @awe_morris の2026-12-28のX投稿。リポジトリは <a href=\"https://github.com/awemorris/moonphaser-soc\" target=\"_blank\" rel=\"noopener\">https://github.com/awemorris/moonphaser-soc</a> 。クロック、FPGA型番、ライセンスは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 自作SoCの上で、コンポジタまで含めたWaylandデスクトップが点いている点。CPUだけでなくVulkan 1.3／OpenCL 3.0のGPUまで自作側にあり、土台を下から作る話の対照になる。</li>\n<li><strong>作れそうなもの</strong>: 公開リポジトリのブロック図を読み、フレームバッファに単色を出すところまでをシミュレータで再現する最小の確認。まず対象FPGAとライセンスをリポジトリ側で確かめる。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/dk01-rust-ime-mozc",
+      "slug": "dk01-rust-ime-mozc",
+      "title": "DK日本語入力：古いキーボード付きAndroid向けに、Rustコア＋Mozc辞書でIMEを新規作成",
+      "date": "2026-12-29",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "IS01／JN-DK01向け日本語入力の投稿。OpenWnnでは絵文字・顔文字が付いてこないため新規作成し、コアはRust、辞書はMozcベース。シャープの公開APIでステータスバーに文字種を出し、設定画面から単語登録できるという。リポジトリは https://github.com/shige0501/dk01-ime 。作者は投稿時点でIS01未検証で、スレッドの別投稿ではIS01（Android 1.6）でソース無改造の動作報告がある。ライセンスとバイナリサイズは本文に無い。",
+      "source": "https://x.com/shige0501/status/2137536458697363478",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @shige0501 の2026-12-28のX投稿。リポジトリは https://github.com/shige0501/dk01-ime 。ライセンスとバイナリサイズは本文に無い。Grok経由で取得して確認した。\n- 面白いところ: Rust製の日本語入力が見当たらない中、コアをRust、辞書をMozcベースで分けて作っている点。2010年頃のキーボード付きAndroidに今の変換を持ち込む形で、物理キーボード前提の候補の出し方も含めて参考になる。\n- 作れそうなもの: Mozcの変換結果を、物理キーボード付き端末向けに候補3件だけ出す薄いフロントエンド。まずdk01-imeのRustコアと辞書の境界を読むところから。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @shige0501 の2026-12-28のX投稿。リポジトリは <a href=\"https://github.com/shige0501/dk01-ime\" target=\"_blank\" rel=\"noopener\">https://github.com/shige0501/dk01-ime</a> 。ライセンスとバイナリサイズは本文に無い。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: Rust製の日本語入力が見当たらない中、コアをRust、辞書をMozcベースで分けて作っている点。2010年頃のキーボード付きAndroidに今の変換を持ち込む形で、物理キーボード前提の候補の出し方も含めて参考になる。</li>\n<li><strong>作れそうなもの</strong>: Mozcの変換結果を、物理キーボード付き端末向けに候補3件だけ出す薄いフロントエンド。まずdk01-imeのRustコアと辞書の境界を読むところから。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/escher-rust-wgpu-ui",
       "slug": "escher-rust-wgpu-ui",
