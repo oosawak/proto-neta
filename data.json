@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-29",
-    "count": 98
+    "updated": "2026-12-30",
+    "count": 101
   },
   "posts": [
+    {
+      "id": "proto/schematic-godot-gdscript",
+      "slug": "schematic-godot-gdscript",
+      "title": "Schematic：Godot 4のビジュアルスクリプティングで、結果は普通のGDScriptになる",
+      "date": "2026-12-30",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "SchematicはGodot 4向けの無料でオープンソースのビジュアルスクリプティングプラグインという投稿。Unreal Blueprintsに近い感触で、結果は普通のGDScriptになるとする。回転する小さなキャラクターのデモでは、作者はコードを1行も書いていないとしている。リポジトリURLとライセンス名は投稿にない。",
+      "source": "https://x.com/digisculp/status/2138052530584141996",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @digisculp の2026-12-29（GMT）のX投稿。Godot 4向け、無料でオープンソースと投稿にある。リポジトリURLとライセンス名は投稿にない。Grok経由で取得して確認した。\n- 面白いところ: グラフで組んだ結果が、独自形式で閉じず普通のGDScriptになる点。後から読んで直せるし、図で入ってコードへ移る教材の橋にもなる。AIにグラフと生成コードの両方を見せる形も考えられる。\n- 作れそうなもの: 回転だけのグラフを1枚作って書き出し、出たGDScriptを読んで同じ動きの最小シーンに縮める。生成コードが人が直せる形かを見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @digisculp の2026-12-29（GMT）のX投稿。Godot 4向け、無料でオープンソースと投稿にある。リポジトリURLとライセンス名は投稿にない。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: グラフで組んだ結果が、独自形式で閉じず普通のGDScriptになる点。後から読んで直せるし、図で入ってコードへ移る教材の橋にもなる。AIにグラフと生成コードの両方を見せる形も考えられる。</li>\n<li><strong>作れそうなもの</strong>: 回転だけのグラフを1枚作って書き出し、出たGDScriptを読んで同じ動きの最小シーンに縮める。生成コードが人が直せる形かを見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/ravcom-lora-esp32s3-debian",
+      "slug": "ravcom-lora-esp32s3-debian",
+      "title": "RavCom：ESP32-S3×2とDebianのOrange Piで組む3帯LoRaメッシュノード",
+      "date": "2026-12-30",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "自作マルチバンドLoRaメッシュRavComの投稿。Semtech LR2021が2個で868MHz、433MHz、2.4GHz、各LR2021にESP32-S3、本体はDebianのOrange Pi Zero 2W。GPS、自作キャリア基板、SMA 4本、Qwiic、1Wフロントエンド、差せるSAWフィルタ。868MHzでMeshtastic、433MHzの自作手順で文字・画像・ファイル・Codec2音声、大きいファイルは2.4GHzへ切り替えられるとする。ライセンスとリポジトリURLは投稿にない。",
+      "source": "https://x.com/ahm3dhub/status/2137991198941860253",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @ahm3dhub の2026-12-29（GMT）のX投稿。約6週間の趣味の試作で、試験はほぼ自分のノードと投稿にある。LoRa APRSとMeshCoreの監視、ノード上のWeb UI、オフライン地図、他ノードを指すコンパスもある。ライセンスとリポジトリURLは投稿にない。Grok経由で取得して確認した。\n- 面白いところ: 帯域ごとに役割を分け、スマホがなくても中継と蓄積を続ける点。文字だけでなく画像・音声・ファイルまで同じノードで扱い、大きいものは速い帯へ逃がす。オフライン地図とコンパスまで付くので、防災側の通信ノードとして読める。\n- 作れそうなもの: 日本で使う周波数帯への置き換えを前提に、まず電波を出さず、ESP32-S3側とDebian側で短い文字を蓄積して転送する役割分担だけを有線で再現する。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @ahm3dhub の2026-12-29（GMT）のX投稿。約6週間の趣味の試作で、試験はほぼ自分のノードと投稿にある。LoRa APRSとMeshCoreの監視、ノード上のWeb UI、オフライン地図、他ノードを指すコンパスもある。ライセンスとリポジトリURLは投稿にない。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 帯域ごとに役割を分け、スマホがなくても中継と蓄積を続ける点。文字だけでなく画像・音声・ファイルまで同じノードで扱い、大きいものは速い帯へ逃がす。オフライン地図とコンパスまで付くので、防災側の通信ノードとして読める。</li>\n<li><strong>作れそうなもの</strong>: 日本で使う周波数帯への置き換えを前提に、まず電波を出さず、ESP32-S3側とDebian側で短い文字を蓄積して転送する役割分担だけを有線で再現する。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/apple-cross-action-termux",
+      "slug": "apple-cross-action-termux",
+      "title": "apple-cross-action v2：MacとXcodeなしでApple向けを交差コンパイル、Termuxや未脱獄iPhoneからも",
+      "date": "2026-12-30",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "apple-cross-action v2をApache-2.0で公開したという投稿。MacとXcodeなしで証明書なしの側載パッケージも出せるとし、ホストにWindows、WSL2、Linux、Android Termux、未脱獄のiPhone／iPad（a-Shell）、クラウドCIを挙げる。対象にRust、Godot、Unity、Tauri、SwiftUIなどがあり、署名済みパッケージやTestFlight、公証まで投稿にある。リポジトリURLは投稿にない。",
+      "source": "https://x.com/NL8526/status/2138054505711513703",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @NL8526 の2026-12-29（GMT）のX投稿。apple-cross-action v2、ライセンスはApache-2.0と投稿にある。macOS／iOS等のSDKをその場で合成して交差コンパイルするとし、リポジトリURLは投稿にない。Grok経由で取得して確認した。\n- 面白いところ: Mac側でビルドする前提を外し、LinuxやAndroid Termux、未脱獄iPhoneからApple向けを組む橋になっている点。対象にRust、Godot、Tauriが並ぶので、Mac版やGodot作品の配布経路と直結する。署名や公証まで本当に通るかは投稿の主張として要確認。\n- 作れそうなもの: まずリポジトリとライセンスを確認し、Linux上で証明書なしの最小パッケージが1つ出るところだけ切る。署名なしでどこまで進み、どこで止まるかを見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @NL8526 の2026-12-29（GMT）のX投稿。apple-cross-action v2、ライセンスはApache-2.0と投稿にある。macOS／iOS等のSDKをその場で合成して交差コンパイルするとし、リポジトリURLは投稿にない。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: Mac側でビルドする前提を外し、LinuxやAndroid Termux、未脱獄iPhoneからApple向けを組む橋になっている点。対象にRust、Godot、Tauriが並ぶので、Mac版やGodot作品の配布経路と直結する。署名や公証まで本当に通るかは投稿の主張として要確認。</li>\n<li><strong>作れそうなもの</strong>: まずリポジトリとライセンスを確認し、Linux上で証明書なしの最小パッケージが1つ出るところだけ切る。署名なしでどこまで進み、どこで止まるかを見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/pixforge-rust-headless-level",
       "slug": "pixforge-rust-headless-level",
