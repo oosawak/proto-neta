@@ -4,10 +4,55 @@
     "id": "proto",
     "title": "試作ネタ帳",
     "subtitle": "この先、試作してみたいものの種",
-    "updated": "2026-12-30",
-    "count": 101
+    "updated": "2026-12-31",
+    "count": 104
   },
   "posts": [
+    {
+      "id": "proto/tonyos-esp32s3-mac",
+      "slug": "tonyos-esp32s3-mac",
+      "title": "TonyOS：ESP32-S3の4インチタッチパネルをMacの状態表示端末にする（LVGL 9.2、MIT）",
+      "date": "2026-12-31",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "ESP32-4848S040（S3、N16R8、4インチ480×480、ST7701S、GT911）向けのLVGL 9.2タッチOS。PIN/パターンロック、12個のアプリとゲーム、二重スロットOTA、tonyos.localのWebパネル。Macとは暗号化BLEのTonyX（Swift）でCPU・RAM・プロセスとClaude Code / Codexの利用枠を表示し、クラウド不要。同じコードのmacOS SDL2シミュレータあり。MIT。リポジトリはgithub.com/Tony-Emad/TonyOS。",
+      "source": "https://x.com/ahm3dhub/status/2138424913400639508",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @ahm3dhub の2026-12-31（日本時間09:00）のX投稿。MITで、リポジトリは https://github.com/Tony-Emad/TonyOS 、Webフラッシャーへの直リンクはスレッド内にあるという。Grok経由で取得して確認した。\n- 面白いところ: 安価なESP32パネルを、MacのCPU・RAMだけでなくClaude Code / Codexの利用枠まで出す常時表示端末にしている点。同じコードがmacOSのSDL2シミュレータでも動くので、実機なしで画面を触れる。腕の音声端末として考えているESP32-S3系の表示側の参考にもなる。\n- 作れそうなもの: まずSDL2シミュレータをMacで起動して画面構成を見て、表示項目を利用枠とビルド状態だけに絞った最小版が作れるか確かめる。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @ahm3dhub の2026-12-31（日本時間09:00）のX投稿。MITで、リポジトリは <a href=\"https://github.com/Tony-Emad/TonyOS\" target=\"_blank\" rel=\"noopener\">https://github.com/Tony-Emad/TonyOS</a> 、Webフラッシャーへの直リンクはスレッド内にあるという。Grok経由で取得して確認した。</li>\n<li><strong>面白いところ</strong>: 安価なESP32パネルを、MacのCPU・RAMだけでなくClaude Code / Codexの利用枠まで出す常時表示端末にしている点。同じコードがmacOSのSDL2シミュレータでも動くので、実機なしで画面を触れる。腕の音声端末として考えているESP32-S3系の表示側の参考にもなる。</li>\n<li><strong>作れそうなもの</strong>: まずSDL2シミュレータをMacで起動して画面構成を見て、表示項目を利用枠とビルド状態だけに絞った最小版が作れるか確かめる。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/rosetta-android-linux-wayland",
+      "slug": "rosetta-android-linux-wayland",
+      "title": "Rosetta（Android Subsystem for Linux）：非RootのAndroidアプリで未改変Waylandデスクトップ、GPUは原生の99%台という実測",
+      "date": "2026-12-31",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "非RootのAndroidアプリにDocker、gVisor、単層Rustの動的バイナリ翻訳を載せ、未改変のWaylandデスクトップを動かすという案内。Redmi 22101317C（Snapdragon 695、Android 14）でGFXBench Aztec Ruinsが原生の99.3%、vkmark 800×600が99.0%、x86_64 CoreMarkがBox64の1.34倍。AGPL-3.0（閉源NPU/GPUランタイム向けの§7例外）。投稿本文にリポジトリの完全URLは無い。",
+      "source": "https://x.com/_iryssss/status/2138229126805020858",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @_iryssss の2026-12-30（日本時間20:02）のX投稿。AGPL-3.0で、閉源NPU/GPUランタイム向けの§7例外があると投稿にある。リポジトリの完全URLは投稿本文に無く、同内容の案内はV2EXにあるという。Grok経由で取得して確認した。速度は投稿側の自己申告で、こちらでは再実行していない。\n- 面白いところ: prootではなくgVisor＋Rustの動的バイナリ翻訳で、GPUを原生の99%台まで持っていくという主張。AndroidでLinuxとWaylandとGPUの橋をどう組むかは、箱のAndroid版と直に重なる。数字が本当なら、橋の作り方の比較材料になる。\n- 作れそうなもの: まず案内先から入手経路とライセンス条件を確認し、手持ちのAndroid機でvkmark相当の小さな描画を1本動かして、SDLブリッジ方式との速度差を同じ条件で測る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @_iryssss の2026-12-30（日本時間20:02）のX投稿。AGPL-3.0で、閉源NPU/GPUランタイム向けの§7例外があると投稿にある。リポジトリの完全URLは投稿本文に無く、同内容の案内はV2EXにあるという。Grok経由で取得して確認した。速度は投稿側の自己申告で、こちらでは再実行していない。</li>\n<li><strong>面白いところ</strong>: prootではなくgVisor＋Rustの動的バイナリ翻訳で、GPUを原生の99%台まで持っていくという主張。AndroidでLinuxとWaylandとGPUの橋をどう組むかは、箱のAndroid版と直に重なる。数字が本当なら、橋の作り方の比較材料になる。</li>\n<li><strong>作れそうなもの</strong>: まず案内先から入手経路とライセンス条件を確認し、手持ちのAndroid機でvkmark相当の小さな描画を1本動かして、SDLブリッジ方式との速度差を同じ条件で測る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
+    {
+      "id": "proto/gpurustc-rust-cuda-3090",
+      "slug": "gpurustc-rust-cuda-3090",
+      "title": "gpurustc v1.0：CUDAでRustをコンパイルし、RTX 3090でrustc -O3比786倍という実測",
+      "date": "2026-12-31",
+      "status": "stock",
+      "status_label": "ストック",
+      "category": "試作ネタ",
+      "summary": "CUDA上のRustコンパイル経路を公開した投稿。計測はRTX 3090で41.6M LOC/s（90万行を21.6ms）、rustc -O3比786倍、ruff 883K行を8.2msで628関数オフロード。Win64とLinux対応。リポジトリはgithub.com/danusha2345/gpurustc。中身はRUSTC_WRAPPERで、未対応関数はrustcに戻す構成。ライセンス名は投稿本文に無い。",
+      "source": "https://x.com/pipecpriam1/status/2138255425598550212",
+      "entry": "Grok自動収集",
+      "type": "proto",
+      "markdown": "- 元の情報: @pipecpriam1 の2026-12-30（日本時間21:46）のX投稿。リポジトリは https://github.com/danusha2345/gpurustc 。ライセンス名は投稿本文に無い。Grok経由で取得して確認した。速度は投稿側の自己申告で、こちらでは再実行していない。\n- 面白いところ: 未対応関数はrustcに戻すRUSTC_WRAPPER構成で、全部をGPUに載せなくても速い部分だけ拾う形。手持ちのRTX 3090 24GBを推論ではなくビルド側に使う点も、普段の使い方と違う。\n- 作れそうなもの: 小さいRustクレート1つをRUSTC_WRAPPER経由でビルドし、通常のrustcとの時間差と、オフロードできた関数の割合を数える。生成物が通常ビルドと一致するかも見る。\n- 入口: Grok自動収集（Grok経由で取得）",
+      "html": "<ul>\n<li><strong>元の情報</strong>: @pipecpriam1 の2026-12-30（日本時間21:46）のX投稿。リポジトリは <a href=\"https://github.com/danusha2345/gpurustc\" target=\"_blank\" rel=\"noopener\">https://github.com/danusha2345/gpurustc</a> 。ライセンス名は投稿本文に無い。Grok経由で取得して確認した。速度は投稿側の自己申告で、こちらでは再実行していない。</li>\n<li><strong>面白いところ</strong>: 未対応関数はrustcに戻すRUSTC_WRAPPER構成で、全部をGPUに載せなくても速い部分だけ拾う形。手持ちのRTX 3090 24GBを推論ではなくビルド側に使う点も、普段の使い方と違う。</li>\n<li><strong>作れそうなもの</strong>: 小さいRustクレート1つをRUSTC_WRAPPER経由でビルドし、通常のrustcとの時間差と、オフロードできた関数の割合を数える。生成物が通常ビルドと一致するかも見る。</li>\n<li><strong>入口</strong>: Grok自動収集（Grok経由で取得）</li>\n</ul>"
+    },
     {
       "id": "proto/schematic-godot-gdscript",
       "slug": "schematic-godot-gdscript",
